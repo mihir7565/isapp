@@ -13,3 +13,8 @@ class OutputPayload(BaseModel):
     model_type: str = Field(..., description="Analysis algorithm identifier.")
     timestamp: str = Field(..., description="ISO 8601 timestamp.")
     result: OutputResult = Field(..., description="Analysis result.")
+
+class TrainingResponse(BaseModel):
+    message: str = Field(..., description="Status message of the training request.")
+    model_id: str = Field("supervised_001", description="Model identifier.")
+    status: str = Field("accepted", description="Request status.")

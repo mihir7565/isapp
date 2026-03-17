@@ -6,19 +6,11 @@ from ..logger.logger import get_logger
 
 logger = get_logger("app.utils.rules")
 
-def getStatusForReading(typeParameter: str, unit: str, value: float) -> Status:
+def get_status_for_reading(type_parameter: str, unit: str, value: float) -> Status:
     """
     Determines the status of a reading based on predefined thresholds.
-    
-    Args:
-        typeParameter: The type of parameter (e.g., pressure, temperature).
-        unit: The measurement unit.
-        value: The numerical value of the reading.
-        
-    Returns:
-        A Status literal indicating the severity.
     """
-    key = typeParameter.strip().lower()
+    key = type_parameter.strip().lower()
     unit = unit.strip().lower()
     
     logger.debug(f"Evaluating {key} value={value} {unit}")
@@ -52,3 +44,21 @@ def getStatusForReading(typeParameter: str, unit: str, value: float) -> Status:
         return "normal"
 
     return "normal"
+
+def get_critical_threshold(type_parameter: str, unit: str) -> float:
+    """
+    Returns the critical threshold for a given parameter type and unit.
+    """
+    key = type_parameter.strip().lower()
+    unit = unit.strip().lower()
+    
+    if key == "pressure" and unit == "bar":
+        return 3.5
+    if key == "temperature" and unit in {"c", "°c", "celsius"}:
+        return 150.0
+    if key == "gas_ppm" and unit in {"ppm", ""}:
+        return 20.0
+    if key == "level" and unit in {"%", "percent", "percentage"}:
+        return 98.0
+        
+    return float('inf')
